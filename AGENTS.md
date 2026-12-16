@@ -34,3 +34,14 @@ The package is developed with Bun and ships a Node-compatible ESM CLI (`dist/cli
 - `specs/` is gitignored source material: do not commit or delete it.
 - Releases are driven by Changesets: never edit `package.json` `version`, `CHANGELOG.md` or git tags by hand; the `Release` workflow does it.
 - After any behavior change run `bun run check && bun test` and the Node smoke test `node dist/cli.js --help`.
+<!-- sugo:start -->
+## Spec-Driven Workflow (Sugo)
+
+- Before creating or modifying production code in `src/` for any new feature or behavioral change:
+
+1. Check if a corresponding specification exists in `sugo.specs/<feature>.sugo.md` with `status: FROZEN`.
+
+2. If the specification does not exist, is in `DRAFT` or `GRILLING`, or contains any `[TBD]` markers, **do not write code in `src/`**. Activate the `sugo-grill` skill first, write/update the `.sugo.md` file, print its full content in chat, and ask concise clarifying questions until all `[TBD]` items are resolved and the spec is `FROZEN`.
+
+3. Before implementing, run `sugo lint` and `sugo compile <file>` (or invoke `sugo-build`) to verify the specification passes all checks.
+<!-- sugo:end -->
