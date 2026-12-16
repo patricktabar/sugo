@@ -15,5 +15,10 @@
     "test": "bun test",
     "dev": "bun run src/cli.ts"
   },
-  "devDependencies": { "@types/bun": "latest", "typescript": "latest" }
+  "devDependencies": {
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@types/bun": "latest",
+    "typescript": "latest"
+  }
 }

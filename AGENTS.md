@@ -11,6 +11,7 @@ The package is developed with Bun and ships a Node-compatible ESM CLI (`dist/cli
 - `bun run build` — bundle `src/cli.ts` to `dist/cli.js` via `scripts/build.ts`.
 - `bun test` — run the test suite (`tests/sugo.test.ts`).
 - `bun run dev -- lint <file>` — run the CLI from source.
+- `bunx changeset add` — add a changeset (`--empty` for changes that need no release); every PR changing `src/`, `skills/`, `scripts/build.ts` or `package.json` needs one.
 
 ## Module map
 
@@ -31,4 +32,5 @@ The package is developed with Bun and ships a Node-compatible ESM CLI (`dist/cli
 - All repository communication is English: CLI output, skills, README, `docs/`, and `AGENTS.md`. Domain text inside example specs may stay Italian or English.
 - Never edit `dist/` by hand; rebuild with `bun run build`.
 - `specs/` is gitignored source material: do not commit or delete it.
+- Releases are driven by Changesets: never edit `package.json` `version`, `CHANGELOG.md` or git tags by hand; the `Release` workflow does it.
 - After any behavior change run `bun run check && bun test` and the Node smoke test `node dist/cli.js --help`.

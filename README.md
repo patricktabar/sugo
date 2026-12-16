@@ -161,6 +161,10 @@ bun test
 bun link
 ```
 
+### Releasing
+
+Versions and changelogs are managed by [Changesets](https://changesets.dev). Every pull request that changes the published package adds a changeset (`bunx changeset add`); a bot comments on the PR whether one is present. Merging to `main` opens a "Version Packages" pull request, and merging that one publishes the new version to npm (trusted publishing) and creates the GitHub release.
+
 Repository conventions are described in [AGENTS.md](AGENTS.md).
 
 ## License
