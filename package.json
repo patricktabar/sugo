@@ -1,6 +1,6 @@
 {
   "name": "@patricktabar/sugo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Just the sauce, no fluff. Spec-Driven Development for coding agents: compact .sugo.md specs, mandatory grilling, deterministic lint and compile.",
   "license": "MIT",
   "type": "module",
