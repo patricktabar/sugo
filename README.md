@@ -83,6 +83,24 @@ sugo compile sugo.specs/chiusura-commessa.sugo.md
 
 The agent (or the `sugo-build` skill) checks that the spec is `FROZEN` and free of `[TBD]`, extracts the JSON IR, and implements production code and tests in `src/` strictly following `GOAL`, `OUT_OF_SCOPE`, `RULES`, `INVARIANTS`, and `EDGE_CASES`.
 
+## Just Talk: How Sugo Runs Without Commands 🗣️🤖
+
+You never have to type `sugo ...` in a prompt — just describe the feature in plain language and let the agent do the cooking. 👨‍🍳 Sugo activates itself through three layers the coding agent already reads:
+
+- 🛡️ **Governance gate** — `sugo init` injects a `<!-- sugo:start --> ... <!-- sugo:end -->` block into `AGENTS.md` (or `AGENT.md` / `CLAUDE.md`). The agent reads it automatically and learns: before touching `src/` for a new feature or behavior change, check `sugo.specs/<feature>.sugo.md` for `status: FROZEN`; if it is missing, in `DRAFT` / `GRILLING`, or has `[TBD]`, stop and activate `sugo-grill` first.
+- 🧩 **Agentic Skills** — `sugo init` installs `sugo-init`, `sugo-grill`, and `sugo-build` in `.agents/skills/`. Skill-capable agents auto-select them from their `SKILL.md` descriptions: `sugo-grill` drafts and freezes the spec (🍅 → 🥫), while `sugo-build` refuses `src/` edits until `sugo lint` and `sugo compile` pass, then implements from the JSON IR (🍝).
+- 🚦 **Deterministic backstop** — `sugo lint` in a pre-commit hook or CI (see [Git hooks and CI integration](docs/ci-and-hooks.md)) plus the `sugo compile` gate catch any drift even if the agent ignores the instructions.
+
+**What you actually do:**
+
+1. 🧑‍🍳 **Once**: install the package and run `sugo init` (or ask the agent to do it via the `sugo-init` skill, or commit `.agents/skills/` and the governance block into your repo template).
+2. 💬 **Every day**: tell the agent what you want — e.g. *"Add job closing: the owner can close it only if confirmed by the client and with at least one recorded entry."* The agent runs `sugo lint`, `sugo compile`, and the skills behind the scenes; you never type a CLI command.
+
+Two small things to make the magic work ✨:
+
+- Make `sugo` reachable from the agent's shell (global link, devDependency, or `bunx @patricktabar/sugo ...`).
+- Use an agent that auto-discovers `.agents/skills/` (or link the skills into its own skills directory).
+
 ## Example `.sugo.md` File
 
 ```markdown
