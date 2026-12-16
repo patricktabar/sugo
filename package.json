@@ -1,0 +1,19 @@
+{
+  "name": "@patricktabar/sugo",
+  "version": "0.1.0",
+  "description": "Just the sauce, no fluff. Spec-Driven Development for coding agents: compact .sugo.md specs, mandatory grilling, deterministic lint and compile.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "sugo": "./dist/cli.js" },
+  "files": ["dist", "skills"],
+  "engines": { "node": ">=20" },
+  "repository": { "type": "git", "url": "git+https://github.com/patricktabar/sugo.git" },
+  "keywords": ["spec-driven-development", "agentic", "claude", "agents", "cnl", "tdd"],
+  "scripts": {
+    "build": "bun run scripts/build.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "dev": "bun run src/cli.ts"
+  },
+  "devDependencies": { "@types/bun": "latest", "typescript": "latest" }
+}

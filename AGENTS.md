@@ -1,0 +1,34 @@
+# AGENTS.md
+
+Sugo (`@patricktabar/sugo`) is a zero-runtime-dependency TypeScript CLI for Spec-Driven Development with coding agents.
+It validates compact `.sugo.md` specs (`sugo lint`), compiles FROZEN specs to deterministic JSON IR (`sugo compile`), and bootstraps consumer repos with skills and a governance gate (`sugo init`).
+The package is developed with Bun and ships a Node-compatible ESM CLI (`dist/cli.js`).
+
+## Commands
+
+- `bun install` — install dev dependencies.
+- `bun run check` — typecheck (`tsc --noEmit`).
+- `bun run build` — bundle `src/cli.ts` to `dist/cli.js` via `scripts/build.ts`.
+- `bun test` — run the test suite (`tests/sugo.test.ts`).
+- `bun run dev -- lint <file>` — run the CLI from source.
+
+## Module map
+
+- `src/cli.ts` — argument parsing, banner, help, console/JSON rendering, exit codes.
+- `src/parser.ts` — `.sugo.md` grammar, rule parsing, diagnostics emitted during parse, and `toIR`.
+- `src/linter.ts` — E01–E09 diagnostics, `ERROR_NAMES`, `allowUnfrozen` downgrade rules.
+- `src/init.ts` + `src/templates.ts` — idempotent consumer bootstrap, governance block injection, skill copying.
+- `skills/` — single source of truth for the three SKILL.md files, copied at runtime by `sugo init`.
+- `scripts/build.ts` — dev-only build script (may use `Bun.*`).
+
+## Rules
+
+- `src/` imports only `node:*` builtins and local modules; never use `Bun.*` in `src/`.
+- Zero runtime dependencies: `dependencies` stays absent; dev tooling only in `devDependencies`.
+- Grammar or diagnostic changes must update `src/parser.ts`, `tests/sugo.test.ts`, `docs/spec-format.md`, and `docs/syntax-guide.md` together.
+- Error codes live only in `ERROR_NAMES` in `src/linter.ts`.
+- IR key order is part of the contract: `version, source, meta, context, actors, states, rules, invariants, edgeCases`, and rule keys `raw, when, if, then, else, always`.
+- CLI output and skills are English; README and `docs/` are Italian.
+- Never edit `dist/` by hand; rebuild with `bun run build`.
+- `specs/` is gitignored source material: do not commit or delete it.
+- After any behavior change run `bun run check && bun test` and the Node smoke test `node dist/cli.js --help`.
