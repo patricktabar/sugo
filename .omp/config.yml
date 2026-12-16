@@ -1,0 +1,9 @@
+modelRoles:
+  default: openrouter/deepseek/deepseek-v4.1-flash-1214
+  smol: openrouter/deepseek/deepseek-v4.1-flash-1017:low
+  slow: openrouter/z-ai/glm-5.4
+  plan: openrouter/z-ai/glm-5.4:high
+  commit: openrouter/deepseek/deepseek-v4.1-flash-1017:auto
+  tiny: openrouter/deepseek/deepseek-v4.1-flash-1017:low
+  advisor: openrouter/z-ai/glm-5.4:high
+  web: openrouter/deepseek/deepseek-v4.1-flash-1214:auto
