@@ -1,30 +1,30 @@
-# Installazione e Primo Avvio
+# Installation and First Run
 
-## Prerequisiti
+## Prerequisites
 
-- **Bun** (>= 1.1) oppure **Node.js** (>= 20.0).
-- Un agente di coding compatibile con AGENT.md / CLAUDE.md o Agentic Skills (Zed, Antigravity, Claude Code, Cursor, OMP, Hermes).
+- **Bun** (>= 1.1) or **Node.js** (>= 20.0).
+- A coding agent compatible with AGENT.md / CLAUDE.md or Agentic Skills (Zed, Antigravity, Claude Code, Cursor, OMP, Hermes).
 
-## Installazione
+## Installation
 
-### Opzione A: Utilizzo diretto senza installazione (consigliata)
+### Option A: Direct use without installation (recommended)
 
 ```bash
 bunx @patricktabar/sugo init
-# oppure con Node.js / pnpm
+# or with Node.js / pnpm
 npx @patricktabar/sugo init
 pnpm dlx @patricktabar/sugo init
 ```
 
-### Opzione B: Installazione nel singolo progetto
+### Option B: Installation in a single project
 
 ```bash
 bun add -d @patricktabar/sugo
-# oppure
+# or
 pnpm add -D @patricktabar/sugo
 ```
 
-### Opzione C: Sviluppo locale da sorgente (bun link)
+### Option C: Local development from source (bun link)
 
 ```bash
 git clone https://github.com/patricktabar/sugo.git
@@ -34,12 +34,12 @@ bun run build
 bun link
 ```
 
-Da quel momento il comando sugo sarà disponibile globalmente in qualsiasi repository locale.
+From then on the `sugo` command is globally available in any local repository.
 
-## Cosa fa sugo init nel tuo progetto
+## What `sugo init` does in your project
 
-Eseguendo sugo init nella root di un repository:
+Running `sugo init` in a repository root:
 
-- Crea la directory sugo.specs/ se non esiste.
-- Copia le tre skill (sugo-init, sugo-grill, sugo-build) in .agents/skills/.
-- Inserisce (o aggiorna senza toccare il resto del file) un blocco delimitato da `<!-- sugo:start -->` e `<!-- sugo:end -->` dentro AGENT.md (oppure AGENTS.md o CLAUDE.md se già presenti).
+- Creates the `sugo.specs/` directory if it does not exist.
+- Copies the three skills (`sugo-init`, `sugo-grill`, `sugo-build`) into `.agents/skills/`.
+- Inserts (or updates without touching the rest of the file) a block delimited by `<!-- sugo:start -->` and `<!-- sugo:end -->` inside `AGENT.md` (or `AGENTS.md` / `CLAUDE.md` if already present).

@@ -1,29 +1,29 @@
-# Guida Pratica al Flusso Quotidiano
+# Practical Daily Workflow Guide
 
-## Fase 1: Dal Prompt alla Specifica (🍅 GRILLING)
+## Phase 1: From Prompt to Specification (🍅 GRILLING)
 
-Non devi scrivere file .sugo.md a mano partendo da zero. Apri la chat del tuo agente di coding e descrivi la feature in linguaggio naturale: *"Voglio aggiungere la chiusura commessa: il titolare la chiude solo se confermata dal cliente e con almeno una voce registrata. Il collaboratore non può chiuderla."*
+You do not have to write `.sugo.md` files by hand from scratch. Open your coding agent's chat and describe the feature in natural language: *"I want to add job closing: the owner can close it only if confirmed by the client and with at least one recorded entry. The collaborator cannot close it."*
 
-L'agente (guidato dal gate in AGENT.md e dalla skill sugo-grill):
+The agent (guided by the gate in AGENT.md and the sugo-grill skill):
 
-- Crea sugo.specs/chiusura-commessa.sugo.md con status: 🍅 GRILLING.
-- Stampa l'intero contenuto del file direttamente nella risposta in chat.
-- Evidenzia i casi non specificati con [TBD] nella sezione ## EDGE_CASES e ti pone **al massimo 3 domande secche**.
+- Creates `sugo.specs/chiusura-commessa.sugo.md` with status: 🍅 GRILLING.
+- Prints the entire file content directly in the chat response.
+- Highlights unspecified cases with `[TBD]` in the `## EDGE_CASES` section and asks you **at most 3 crisp questions**.
 
-## Fase 2: Chiarimento e Sigillatura (🍅 GRILLING -> 🥫 FROZEN)
+## Phase 2: Clarification and Sealing (🍅 GRILLING -> 🥫 FROZEN)
 
-Rispondi alle domande in chat con frasi brevi e dirette. L'agente aggiorna sugo.specs/chiusura-commessa.sugo.md, rimuove i [TBD], imposta status: 🥫 FROZEN, lancia sugo lint e ti mostra il file congelato.
+Answer the questions in chat with short, direct sentences. The agent updates `sugo.specs/chiusura-commessa.sugo.md`, removes the `[TBD]` markers, sets status: 🥫 FROZEN, runs `sugo lint`, and shows you the frozen file.
 
-## Fase 3: Implementazione Guidata dal Contratto (🍝 BUILD / sugo-build)
+## Phase 3: Contract-Guided Implementation (🍝 BUILD / sugo-build)
 
-Una volta che il file è 🥫 FROZEN, chiedi all'agente di implementare (o invoca /sugo-build):
+Once the file is 🥫 FROZEN, ask the agent to implement it (or invoke `/sugo-build`):
 
-- L'agente esegue sugo lint sugo.specs/chiusura-commessa.sugo.md e sugo compile sugo.specs/chiusura-commessa.sugo.md.
-- Genera codice di produzione e unit test in src/ rispettando ogni RULE, INVARIANT ed EDGE_CASE, senza implementare nulla che sia elencato in OUT_OF_SCOPE.
+- The agent runs `sugo lint sugo.specs/chiusura-commessa.sugo.md` and `sugo compile sugo.specs/chiusura-commessa.sugo.md`.
+- It generates production code and unit tests in `src/` respecting every RULE, INVARIANT, and EDGE_CASE, without implementing anything listed in OUT_OF_SCOPE.
 
-## Fase 4: Modificare una Feature Esistente
+## Phase 4: Modifying an Existing Feature
 
-Quando devi cambiare il comportamento di una feature già implementata:
+When you need to change the behavior of an already implemented feature:
 
-- Chiedi in chat di aggiornare la spec (es. /sugo-grill aggiorna chiusura-commessa: ...).
-- L'agente riporta status: 🍅 GRILLING, aggiorna il .sugo.md, chiarisce eventuali nuovi [TBD], la riporta a 🥫 FROZEN e infine aggiorna codice e test in src/.
+- Ask in chat to update the spec (e.g. `/sugo-grill update chiusura-commessa: ...`).
+- The agent sets status: 🍅 GRILLING, updates the `.sugo.md`, clarifies any new `[TBD]`, moves it back to 🥫 FROZEN, and finally updates code and tests in `src/`.

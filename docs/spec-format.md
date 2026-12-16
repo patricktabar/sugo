@@ -1,59 +1,59 @@
-# Formato .sugo.md, diagnostica e schema IR
+# .sugo.md Format, Diagnostics and IR Schema
 
-## 1. Convenzioni File e Percorsi
+## 1. File and Path Conventions
 
-- **Directory consumer:** sugo.specs/ nella root del repository.
-- **Naming file:** `<kebab-case-feature>.sugo.md` (es. sugo.specs/chiusura-commessa.sugo.md).
-- **Encoding:** UTF-8, fine riga LF (`\n`).
+- **Consumer directory:** `sugo.specs/` at the repository root.
+- **File naming:** `<kebab-case-feature>.sugo.md` (e.g. `sugo.specs/chiusura-commessa.sugo.md`).
+- **Encoding:** UTF-8, LF line endings (`\n`).
 
-## 2. Struttura del Documento .sugo.md
+## 2. Document Structure .sugo.md
 
-### 2.1 Frontmatter YAML (Obbligatorio)
+### 2.1 YAML Frontmatter (Mandatory)
 
-Deve aprire il file delimitato da marcatori standard:
+It must open the file delimited by standard markers:
 
-- id: identificativo univoco della specifica (stringa non vuota, es. COMM-04, AUTH-01).
-- title: titolo sintetico della feature (stringa non vuota).
-- status: uno tra DRAFT, GRILLING, FROZEN.
+- id: unique identifier of the specification (non-empty string, e.g. COMM-04, AUTH-01).
+- title: short title of the feature (non-empty string).
+- status: one of DRAFT, GRILLING, FROZEN.
 
-### 2.2 Sezioni Strutturali (## SECTION)
+### 2.2 Structural Sections (## SECTION)
 
-Le 5 sezioni obbligatorie nell'ordine raccomandato:
+The 5 mandatory sections in the recommended order:
 
 - **## CONTEXT**
-  - Obbligatorio: `- GOAL: <descrizione obiettivo>`
-  - Obbligatorio: `- OUT_OF_SCOPE: <cosa è esplicitamente escluso>`
+  - Mandatory: `- GOAL: <objective description>`
+  - Mandatory: `- OUT_OF_SCOPE: <what is explicitly excluded>`
 - **## ACTORS & STATES**
-  - Obbligatorio: `- Actors: <Actor1>, <Actor2>, ...`
-  - Opzionale (se stateless): `- States: <State1> -> <State2> -> ...`
+  - Mandatory: `- Actors: <Actor1>, <Actor2>, ...`
+  - Optional (if stateless): `- States: <State1> -> <State2> -> ...`
 - **## RULES**
-  - Elenco puntato (`- ...`) di regole comportamentali formali.
-  - Ciascuna regola inizia obbligatoriamente con `WHEN <evento/azione>`, può avere una condizione `IF <condizione>`, richiede `THEN <effetto>`, ed è facoltativamente integrabile con `ELSE <alternativa>` e `AND ALWAYS <effetto garantito>`.
+  - Bullet list (`- ...`) of formal behavioral rules.
+  - Each rule must start with `WHEN <event/action>`, may have an `IF <condition>`, requires `THEN <effect>`, and can optionally include `ELSE <alternative>` and `AND ALWAYS <guaranteed effect>`.
 - **## INVARIANTS**
-  - Elenco puntato (`- ...`) di proprietà vincolanti e non negoziabili introdotte da prefissi formali `NEVER` o `ALWAYS`.
+  - Bullet list (`- ...`) of binding, non-negotiable properties introduced by the formal prefixes `NEVER` or `ALWAYS`.
 - **## EDGE_CASES**
-  - Elenco puntato (`- ...`) di casi limite risolti (`WHEN ... IF ... THEN ...`) oppure punti aperti marcati con il tag `[TBD]`.
+  - Bullet list (`- ...`) of resolved edge cases (`WHEN ... IF ... THEN ...`) or open points marked with the `[TBD]` tag.
 
-## Codici di diagnostica
+## Diagnostic Codes
 
-| Codice | Identificativo | Descrizione / Condizione di Errore |
+| Code | Identifier | Error Description / Condition |
 | --- | --- | --- |
-| **E01** | MISSING_FRONTMATTER | Frontmatter YAML assente o sintatticamente malformato. |
-| **E02** | INVALID_STATUS | Valore status assente o non conforme al dominio DRAFT \| GRILLING \| FROZEN. |
-| **E03** | MISSING_SECTION | Mancanza di una o più sezioni minime obbligatorie (CONTEXT, ACTORS & STATES, RULES, INVARIANTS, EDGE_CASES). |
-| **E04** | MISSING_CONTEXT_FIELDS | Mancanza dei campi formali GOAL: o OUT_OF_SCOPE: all'interno della sezione CONTEXT. |
-| **E05** | MISSING_ACTORS | Mancanza della dichiarazione di lista Actors: nella sezione ACTORS & STATES. |
-| **E06** | UNRESOLVED_TBD | Presenza di una o più occorrenze residue di token [TBD] all'interno del file (provoca exit code 1). |
-| **E07** | NOT_FROZEN | Il valore del campo non è conforme (status !== "FROZEN"). Bloccante di default; ignorato se invocato con --allow-unfrozen. |
+| **E01** | MISSING_FRONTMATTER | Missing or syntactically malformed YAML frontmatter. |
+| **E02** | INVALID_STATUS | Missing status value or value outside the DRAFT \| GRILLING \| FROZEN domain. |
+| **E03** | MISSING_SECTION | Missing one or more mandatory minimum sections (CONTEXT, ACTORS & STATES, RULES, INVARIANTS, EDGE_CASES). |
+| **E04** | MISSING_CONTEXT_FIELDS | Missing the formal GOAL: or OUT_OF_SCOPE: fields inside the CONTEXT section. |
+| **E05** | MISSING_ACTORS | Missing the Actors: list declaration in the ACTORS & STATES section. |
+| **E06** | UNRESOLVED_TBD | Presence of one or more residual [TBD] tokens in the file (causes exit code 1). |
+| **E07** | NOT_FROZEN | The field value does not conform (status !== "FROZEN"). Blocking by default; ignored when invoked with --allow-unfrozen. |
 
-- E08 MALFORMED_RULE — Una regola di RULES o EDGE_CASES non inizia con WHEN oppure manca di THEN.
-- E09 MALFORMED_INVARIANT — Un elemento di INVARIANTS non inizia con NEVER o ALWAYS.
+- E08 MALFORMED_RULE — A RULES or EDGE_CASES rule does not start with WHEN or is missing THEN.
+- E09 MALFORMED_INVARIANT — An INVARIANTS item does not start with NEVER or ALWAYS.
 
-Con il flag `--allow-unfrozen`, E06 ed E07 vengono declassati a warning (exit code 0); tutti gli altri codici restano errori.
+With the `--allow-unfrozen` flag, E06 and E07 are downgraded to warnings (exit code 0); all other codes remain errors.
 
-## Schema JSON IR
+## JSON IR Schema
 
-Quando il file supera `sugo lint` in stato `FROZEN`, `sugo compile` serializza e produce su stdout la rappresentazione intermedia (JSON IR) deterministica:
+When the file passes `sugo lint` in `FROZEN` status, `sugo compile` serializes and outputs the deterministic intermediate representation (JSON IR) to stdout:
 
 ```json
 {

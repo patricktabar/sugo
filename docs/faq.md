@@ -1,13 +1,13 @@
-# Domande Frequenti
+# Frequently Asked Questions
 
-## Devo creare una spec anche per un piccolo fix CSS o refactoring?
+## Do I need to create a spec for a small CSS fix or refactoring?
 
-No. Il blocco in AGENT.md attiva Sugo solo per nuove feature o modifiche comportamentali alla logica applicativa in src/.
+No. The block in AGENT.md activates Sugo only for new features or behavioral changes to application logic in `src/`.
 
-## Posso scrivere le descrizioni in italiano e usare le keyword in inglese?
+## Can I write descriptions in Italian and use English keywords?
 
-Sì, è il modo consigliato: le keyword strutturali (WHEN, IF, THEN, ELSE, NEVER, ALWAYS, GOAL, OUT_OF_SCOPE, [TBD]) restano in inglese MAIUSCOLO per il parser deterministico, mentre il dominio applicativo può essere in italiano o inglese.
+Yes, that is the recommended way: structural keywords (`WHEN`, `IF`, `THEN`, `ELSE`, `NEVER`, `ALWAYS`, `GOAL`, `OUT_OF_SCOPE`, `[TBD]`) stay in UPPERCASE English for the deterministic parser, while the application domain can be in Italian or English.
 
-## Dove vengono salvate le specifiche?
+## Where are specifications stored?
 
-Sempre nella cartella sugo.specs/ alla root del progetto, così da non interferire mai con cartelle specs/ usate da test runner o generatori OpenAPI.
+Always in the `sugo.specs/` folder at the project root, so they never interfere with `specs/` folders used by test runners or OpenAPI generators.

@@ -4,67 +4,67 @@
 
 # @patricktabar/sugo
 
-**Solo il sugo, niente fuffa.** Un micro-framework di Spec-Driven Development per agenti AI: specifiche compatte in Controlled Natural Language (`.sugo.md`), interrogazione socratica obbligatoria (`sugo-grill`) e validazione deterministica (`sugo lint` / `sugo compile`).
+**Just the sauce, no fluff.** A micro-framework for Spec-Driven Development with AI agents: compact specs in Controlled Natural Language (`.sugo.md`), mandatory Socratic questioning (`sugo-grill`), and deterministic validation (`sugo lint` / `sugo compile`).
 
-## Perché Sugo?
+## Why Sugo?
 
-Gli approcci esistenti allo Spec-Driven Development cadono spesso in due estremi:
+Existing Spec-Driven Development approaches often fall into two extremes:
 
-- **Troppo prolissi** (GitHub Spec Kit, BMAD, Kiro): generano centinaia di righe su più file Markdown, spostando il collo di bottiglia dalla scrittura del codice alla revisione manuale di muri di testo.
-- **Troppo formali** (Lean 4, TLA+, Quint): potentissimi, ma equivalenti a scrivere il software due volte in due linguaggi diversi.
+- **Too verbose** (GitHub Spec Kit, BMAD, Kiro): they generate hundreds of lines across multiple Markdown files, moving the bottleneck from writing code to manually reviewing walls of text.
+- **Too formal** (Lean 4, TLA+, Quint): very powerful, but equivalent to writing the software twice in two different languages.
 
-**Sugo** sta esattamente nel mezzo:
+**Sugo** sits right in the middle:
 
-- **Un solo file compatto (30–50 righe)** in `sugo.specs/<feature>.sugo.md`.
-- **Poche keyword inglesi in MAIUSCOLO** (`GOAL`, `OUT_OF_SCOPE`, `WHEN`, `IF`, `THEN`, `ELSE`, `NEVER`, `ALWAYS`, `[TBD]`) leggibili in 10 secondi da umani e verificabili da un linter statico.
-- **Grill-first obbligatorio:** l'agente non tocca `src/` finché non ha interrogato i requisiti ambigui e portato la spec da DRAFT / GRILLING a FROZEN.
+- **A single compact file (30–50 lines)** in `sugo.specs/<feature>.sugo.md`.
+- **A few UPPERCASE English keywords** (`GOAL`, `OUT_OF_SCOPE`, `WHEN`, `IF`, `THEN`, `ELSE`, `NEVER`, `ALWAYS`, `[TBD]`) readable in 10 seconds by humans and checkable by a static linter.
+- **Mandatory grill-first:** the agent does not touch `src/` until it has questioned ambiguous requirements and moved the spec from DRAFT / GRILLING to FROZEN.
 
-## Installazione Rapida
+## Quick Start
 
-Esecuzione diretta senza installazione globale:
+Direct execution without a global install:
 
 ```bash
 bunx @patricktabar/sugo init
-# oppure
+# or
 npx @patricktabar/sugo init
 ```
 
-Installazione come devDependency nel progetto:
+Install as a devDependency in the project:
 
 ```bash
 bun add -d @patricktabar/sugo
-# oppure
+# or
 pnpm add -D @patricktabar/sugo
 ```
 
-## Workflow in 3 Passi
+## Workflow in 3 Steps
 
-Il ciclo di vita di una specifica segue le fasi: **🍅 GRILLING** ➔ **🥫 FROZEN** ➔ **🍝 BUILD**
+A specification's lifecycle follows these phases: **🍅 GRILLING** ➔ **🥫 FROZEN** ➔ **🍝 BUILD**
 
-### 1. Inizializza il repository (sugo init)
+### 1. Initialize the repository (sugo init)
 
 ```bash
 sugo init
 ```
 
-Il comando è idempotente e prepara il progetto consumer:
+The command is idempotent and prepares the consumer project:
 
-- Crea la cartella `sugo.specs/`.
-- Installa le 3 skill in `.agents/skills/` (`sugo-init`, `sugo-grill`, `sugo-build`).
-- Inietta il blocco di governance delimitato (`<!-- sugo:start -->` ... `<!-- sugo:end -->`) in `AGENT.md` (o `AGENTS.md` / `CLAUDE.md`).
+- Creates the `sugo.specs/` directory.
+- Installs the 3 skills in `.agents/skills/` (`sugo-init`, `sugo-grill`, `sugo-build`).
+- Injects the delimited governance block (`<!-- sugo:start -->` ... `<!-- sugo:end -->`) into `AGENT.md` (or `AGENTS.md` / `CLAUDE.md`).
 
-### 2. Interroga e congela la specifica (sugo-grill)
+### 2. Grill and freeze the specification (sugo-grill)
 
-Scrivi in chat la tua idea grezza (o invoca `/sugo-grill`). L'agente:
+Write your rough idea in chat (or invoke `/sugo-grill`). The agent:
 
-- Crea o aggiorna `sugo.specs/<feature>.sugo.md` con stato iniziale 🍅 GRILLING.
-- Stampa il file intero nella risposta in chat per verifica immediata.
-- Segnala i punti ambigui con `[TBD]` e ti pone al massimo 3 domande mirate alla volta.
-- Quando tutti i `[TBD]` sono risolti, imposta lo stato a 🥫 FROZEN e valida con `sugo lint`.
+- Creates or updates `sugo.specs/<feature>.sugo.md` with initial status 🍅 GRILLING.
+- Prints the entire file in the chat response for immediate review.
+- Flags ambiguities with `[TBD]` and asks at most 3 targeted questions at a time.
+- When all `[TBD]` are resolved, sets the status to 🥫 FROZEN and validates with `sugo lint`.
 
-### 3. Compila e genera il codice (🍝 BUILD / sugo-build)
+### 3. Compile and generate code (🍝 BUILD / sugo-build)
 
-Verifica della specifica tramite linter:
+Specification check via linter:
 
 ```bash
 $ sugo lint sugo.specs/chiusura-commessa.sugo.md
@@ -75,15 +75,15 @@ $ sugo lint sugo.specs/chiusura-commessa.sugo.md
 ✨ Ready for 🍝 BUILD
 ```
 
-Compilazione e generazione codice:
+Compilation and code generation:
 
 ```bash
 sugo compile sugo.specs/chiusura-commessa.sugo.md
 ```
 
-L'agente (o la skill `sugo-build`) verifica che la spec sia `FROZEN` e priva di `[TBD]`, estrae il JSON IR e implementa codice di produzione e test in `src/` rispettando strettamente `GOAL`, `OUT_OF_SCOPE`, `RULES`, `INVARIANTS` ed `EDGE_CASES`.
+The agent (or the `sugo-build` skill) checks that the spec is `FROZEN` and free of `[TBD]`, extracts the JSON IR, and implements production code and tests in `src/` strictly following `GOAL`, `OUT_OF_SCOPE`, `RULES`, `INVARIANTS`, and `EDGE_CASES`.
 
-## Esempio di File `.sugo.md`
+## Example `.sugo.md` File
 
 ```markdown
 ---
@@ -114,24 +114,24 @@ ELSE reject with missing requirement reason.
 - WHEN Titolare riapre una commessa IF state is Completed and closed less than 24h ago THEN set state to InReview.
 ```
 
-## Comandi CLI
+## CLI Commands
 
-| Comando | Descrizione |
+| Command | Description |
 | --- | --- |
-| `sugo init [dir]` | Inizializza `sugo.specs/`, copia le skill e aggiorna `AGENT.md` in modo idempotente. |
-| `sugo lint [path]` | Verifica sintassi, sezioni, assenza di `[TBD]` e stato `FROZEN`. Flag: `--allow-unfrozen`, `--json`. |
-| `sugo compile <file>` | Valida il file ed estrae il JSON IR deterministico per la generazione di codice e test. |
+| `sugo init [dir]` | Initializes `sugo.specs/`, copies the skills, and updates `AGENT.md` idempotently. |
+| `sugo lint [path]` | Validates syntax, sections, absence of `[TBD]`, and `FROZEN` status. Flags: `--allow-unfrozen`, `--json`. |
+| `sugo compile <file>` | Validates the file and extracts the deterministic JSON IR for code and test generation. |
 
-## Documentazione
+## Documentation
 
-- [Installazione e primo avvio](docs/getting-started.md)
-- [Guida pratica al flusso quotidiano](docs/workflow.md)
-- [Guida alle keyword .sugo.md](docs/syntax-guide.md)
-- [Formato .sugo.md, diagnostica e schema IR](docs/spec-format.md)
-- [Integrazione con Git hooks e CI](docs/ci-and-hooks.md)
-- [Domande frequenti](docs/faq.md)
+- [Installation and first run](docs/getting-started.md)
+- [Practical daily workflow guide](docs/workflow.md)
+- [.sugo.md keyword guide](docs/syntax-guide.md)
+- [.sugo.md format, diagnostics and IR schema](docs/spec-format.md)
+- [Git hooks and CI integration](docs/ci-and-hooks.md)
+- [FAQ](docs/faq.md)
 
-## Sviluppo
+## Development
 
 ```bash
 git clone https://github.com/patricktabar/sugo.git
@@ -143,8 +143,8 @@ bun test
 bun link
 ```
 
-Le convenzioni del repository sono descritte in [AGENTS.md](AGENTS.md).
+Repository conventions are described in [AGENTS.md](AGENTS.md).
 
-## Licenza
+## License
 
 MIT © Patrick Tabarelli

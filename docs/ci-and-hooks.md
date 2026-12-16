@@ -1,10 +1,10 @@
-# Integrazione con Git Hooks e CI
+# Git Hooks and CI Integration
 
-Puoi usare sugo lint come gate automatico prima di ogni commit o pull request per impedire che codice venga pushato con specifiche ancora in GRILLING o con [TBD] irrisolti.
+You can use `sugo lint` as an automatic gate before every commit or pull request to prevent pushing code with specs still in GRILLING or with unresolved `[TBD]` markers.
 
 ## Git pre-commit hook
 
-Aggiungi in .git/hooks/pre-commit (o tramite Lefthook / Husky):
+Add to `.git/hooks/pre-commit` (or via Lefthook / Husky):
 
 ```sh
 #!/bin/sh

@@ -28,7 +28,7 @@ The package is developed with Bun and ships a Node-compatible ESM CLI (`dist/cli
 - Grammar or diagnostic changes must update `src/parser.ts`, `tests/sugo.test.ts`, `docs/spec-format.md`, and `docs/syntax-guide.md` together.
 - Error codes live only in `ERROR_NAMES` in `src/linter.ts`.
 - IR key order is part of the contract: `version, source, meta, context, actors, states, rules, invariants, edgeCases`, and rule keys `raw, when, if, then, else, always`.
-- CLI output and skills are English; README and `docs/` are Italian.
+- All repository communication is English: CLI output, skills, README, `docs/`, and `AGENTS.md`. Domain text inside example specs may stay Italian or English.
 - Never edit `dist/` by hand; rebuild with `bun run build`.
 - `specs/` is gitignored source material: do not commit or delete it.
 - After any behavior change run `bun run check && bun test` and the Node smoke test `node dist/cli.js --help`.

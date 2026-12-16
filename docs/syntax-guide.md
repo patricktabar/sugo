@@ -1,17 +1,17 @@
-# Guida alle Keyword .sugo.md
+# .sugo.md Keyword Guide
 
-Un file .sugo.md usa Controlled Natural Language (CNL): frasi leggibili nella tua lingua (italiano o inglese) ancorate a poche keyword strutturali in inglese **MAIUSCOLO**.
+A `.sugo.md` file uses Controlled Natural Language (CNL): sentences readable in your language (Italian or English) anchored to a few structural keywords in **UPPERCASE** English.
 
-| Keyword | Dove si usa | Scopo |
+| Keyword | Where it is used | Purpose |
 | --- | --- | --- |
-| GOAL | ## CONTEXT | L'obiettivo unico e misurabile della feature. |
-| OUT_OF_SCOPE | ## CONTEXT | Cosa l'agente NON deve progettare né implementare. |
-| WHEN | ## RULES / ## EDGE_CASES | L'evento o l'azione che avvia la regola. |
-| IF | ## RULES / ## EDGE_CASES | Le precondizioni che devono essere vere. |
-| THEN | ## RULES / ## EDGE_CASES | L'effetto atteso quando IF è soddisfatto. |
-| ELSE | ## RULES / ## EDGE_CASES | Il comportamento alternativo o errore di rifiuto. |
-| AND ALWAYS | ## RULES / ## EDGE_CASES | Effetto collaterale garantito ogni volta che la regola scatta (es. audit log, timestamp). |
-| AND, OR, NOT | ## RULES / ## EDGE_CASES | Connettivi logici dentro una condizione o un effetto; non alterano la struttura della regola. |
-| NEVER | ## INVARIANTS | Divieto assoluto valido in ogni stato del sistema. |
-| ALWAYS | ## RULES / ## INVARIANTS | Effetto collaterale o proprietà garantita sempre (es. audit log, timestamp). |
-| [TBD] | ## EDGE_CASES | Segnaposto bloccante per un dubbio ancora aperto; impedisce il passaggio a FROZEN. |
+| GOAL | ## CONTEXT | The single, measurable objective of the feature. |
+| OUT_OF_SCOPE | ## CONTEXT | What the agent MUST NOT design or implement. |
+| WHEN | ## RULES / ## EDGE_CASES | The event or action that triggers the rule. |
+| IF | ## RULES / ## EDGE_CASES | The preconditions that must be true. |
+| THEN | ## RULES / ## EDGE_CASES | The expected effect when IF is satisfied. |
+| ELSE | ## RULES / ## EDGE_CASES | The alternative behavior or rejection error. |
+| AND ALWAYS | ## RULES / ## EDGE_CASES | Guaranteed side effect every time the rule fires (e.g. audit log, timestamp). |
+| AND, OR, NOT | ## RULES / ## EDGE_CASES | Logical connectives inside a condition or effect; they do not alter the rule structure. |
+| NEVER | ## INVARIANTS | Absolute prohibition valid in every system state. |
+| ALWAYS | ## RULES / ## INVARIANTS | Side effect or property always guaranteed (e.g. audit log, timestamp). |
+| [TBD] | ## EDGE_CASES | Blocking placeholder for an open question; prevents moving to FROZEN. |
