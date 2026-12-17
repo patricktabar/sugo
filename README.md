@@ -144,6 +144,7 @@ ELSE reject with missing requirement reason.
 
 - [Installation and first run](docs/getting-started.md)
 - [Practical daily workflow guide](docs/workflow.md)
+- [Grilling by example: from a rough prompt to a FROZEN spec](docs/grilling-example.md)
 - [.sugo.md keyword guide](docs/syntax-guide.md)
 - [.sugo.md format, diagnostics and IR schema](docs/spec-format.md)
 - [Git hooks and CI integration](docs/ci-and-hooks.md)

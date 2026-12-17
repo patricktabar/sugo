@@ -10,9 +10,11 @@ The agent (guided by the gate in AGENT.md and the sugo-grill skill):
 - Prints the entire file content directly in the chat response.
 - Highlights unspecified cases with `[TBD]` in the `## EDGE_CASES` section and asks you **at most 3 crisp questions**.
 
+See [Grilling by example](grilling-example.md) for a complete transcript of this exchange.
+
 ## Phase 2: Clarification and Sealing (🍅 GRILLING -> 🥫 FROZEN)
 
-Answer the questions in chat with short, direct sentences. The agent updates `sugo.specs/chiusura-commessa.sugo.md`, removes the `[TBD]` markers, sets status: 🥫 FROZEN, runs `sugo lint`, and shows you the frozen file.
+Answer the questions in chat with short, direct sentences. The agent updates `sugo.specs/chiusura-commessa.sugo.md`, removes the `[TBD]` markers, sets status: 🥫 FROZEN, runs `sugo lint`, and shows you the frozen file. The [grilling example](grilling-example.md) shows the answers and the resulting FROZEN file.
 
 ## Phase 3: Contract-Guided Implementation (🍝 BUILD / sugo-build)
 
